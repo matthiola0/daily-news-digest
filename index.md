@@ -11,6 +11,7 @@ Source repo: [matthiola0/daily-news-digest](https://github.com/matthiola0/daily-
 
 ## 2026 年 十一月
 
+- [2026-11-30](/archives/2026/11/digest_30.md) — 每日新聞摘要 — 2026-11-30
 - [2026-11-29](/archives/2026/11/digest_29.md) — 每日新聞摘要 — 2026-11-29
 - [2026-11-28](/archives/2026/11/digest_28.md) — 每日新聞摘要 — 2026-11-28
 - [2026-11-27](/archives/2026/11/digest_27.md) — 每日新聞摘要 — 2026-11-27
