@@ -1,47 +1,36 @@
 # 每日新聞摘要 — 2026-12-04
 
-> Generated at **05:58 Asia/Taipei**
-> Sources: GitHub Trending (5), AI News (19)
+> Generated at **19:26 Asia/Taipei**
+> Sources: GitHub Trending (5), AI News (5)
 
 ---
 
 ## GitHub 熱門趨勢
 
-- **[elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter)**
-  重點：A Claude Code skill bundle for bug…；語言：Python；今日星數：1,418；累積星數：34,349。
-- **[HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)**
-  重點："CLI-Anything: Making ALL Software…；語言：Python；今日星數：588；累積星數：70,488。
-- **[jingyaogong/minimind](https://github.com/jingyaogong/minimind)**
-  重點：🧠 两小时从 0 训出你的 64M 大模型。Train your ow…；語言：Python；今日星數：512；累積星數：75,260。
-- **[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)**
-  重點：The #1 agentic social search engine…；語言：Python；今日星數：687；累積星數：80,186。
-- **[Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre)**
-  重點：The open-source agent for CI/CD rel…；語言：Python；今日星數：366；累積星數：17,988。
+- **[andrewyng/openworker](https://github.com/andrewyng/openworker)**
+  重點：291 stars today ★20,169；語言：Python；今日星數：291；累積星數：20,169。
+- **[ethanplusai/sellbird](https://github.com/ethanplusai/sellbird)**
+  重點：Sellbird (formerly Harvey): the ope…；語言：Python；今日星數：306；累積星數：8,240。
+- **[vllm-project/vllm](https://github.com/vllm-project/vllm)**
+  重點：A high-throughput and memory-effici…；語言：Python；今日星數：88；累積星數：98,187。
+- **[Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)**
+  重點：100+ AI Agents, Agent Skills and RA…；語言：Python；今日星數：144；累積星數：146,836。
+- **[airbytehq/airbyte](https://github.com/airbytehq/airbyte)**
+  重點：Open-source data movement for ELT p…；語言：Python；今日星數：5；累積星數：22,479。
 
 ---
 
 ## AI 新聞
 
-**AI News / news.google.com**
-
-- **[美國安全機構示警AI恐影響加密技術，加密貨幣概念股重挫、資安與量子運算股竄升](https://news.google.com/rss/articles/CBMiekFVX3lxTE5tRWJUZmNaQTVWM3ZyeHpKMWhvWDhiYkRoeHN5RXdhZUpHcTZQZUl0UGFhemd0MGJpd2psU2pZc1piQlJReVFZd0RjV0VWM1ZDQXlYU1lQWHJTVGp4V0ZreDJqZ0ptcXdTOXZSRTZ3WHpZUXJGajd6RENB?oc=5)**
-  重點：美國安全機構示警AI恐影響加密技術，加密貨幣概念股重挫、資安與量子運算股竄升
-- **[德國將向烏克蘭提供新型防空系統](https://news.google.com/rss/articles/CBMikwJBVV95cUxPT21kZ1RzV0picDZndk9neEZjMEcxVG43Uk1RN3BJRGhRR2xIOThJWklnRXhGOUNPdklKREVvNlVRaEl2RWU1QTY2YWRqMmJ0RXd2azJkMUFwX0NZaURvTTRlSnUyOW9feE5PWGtQYWd4akl0NVZKYXd3RzRGQngtR1BUYi1PNThJbVFOWHQySUM4ZFBXb0hiWmpMUk9fY3pXdlpQbnp0QW1OUVptNF9POVp5Q3oya2hPeXN1Y2cySHBZZVVnRE9MYTlYTmdHNjBZbUNVcWx2b19sTVZaTU41SWp2LUhIRmlkdDRSUHZMcWE4czFCMGZPSmVNMUlSemk3c2tsTkxyYWVndWFMNms3QUNVbw?oc=5)**
-  重點：德國將向烏克蘭提供新型防空系統
-- **[美國量子安全警告震撼加密貨幣市場，比特幣重挫跌破5.1萬美元](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNNEoxZjh6Q2VHenMwV25Fa1BuZDZhTThfYzNpWGluMGQ0M1U2VVdMZFZycnNzbml2b2F0QU9WY2xJQWI5X181WVVfdVBGN0w0aVl4dDdBSjVIUmUzQ1Z2YnV2MFNtZWhhYUxQWTAzUXVfU2gxQjF5Ui0xVEJteEpfSkF3bHVKdVZ0UmtjNmVJWnN0NnZnUGdDWTFyZ0R4dzRodThrcURzY2FzbWlBeU90Tm9fV2xFUTk4Z1N6SFByeUhySE5MRlpuRHFadFMxUnhWdEtCSA?oc=5)**
-  重點：美國量子安全警告震撼加密貨幣市場，比特幣重挫跌破5.1萬美元
-- **[加密貨幣股票、H&R Block、Alnylam](https://news.google.com/rss/articles/CBMid0FVX3lxTE14ajctVnZWWEFMTlhNa3B6SXIwcVdXVUZuQjRaclgxcTRvRG5iX1FYX2FmaFBCSXpQTEFrUENFZXJJZGJ5QlJVY3ZZLWpVcEVmSXU3c0o5eTR4SW12WG1wOTlmQzlLUjg3ekJiVDNUX1ppdnI4TlRv?oc=5)**
-  重點：加密貨幣股票、H&R Block、Alnylam
-- **[八個惡意 PyPI 套件利用 Python 依賴作為解鎖隱藏惡意軟件的關鍵](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5POGRqb1o5S0xKWm85eVVxLW5ERmtIX1EzQTd1alZRVFZaSXUtRS15aFZZU0FCWWt6cTJvSEhySzFfLUtSX3JUU3pnTzdMelZfV05vLXVGa3E?oc=5)**
-  重點：八個惡意 PyPI 套件利用 Python 依賴作為解鎖隱藏惡意軟件的關鍵
-
 **AI News / ithome.com.tw**
 
-- **[AWS推出Greenlight，將企業規範轉為可驗證的AI代理人行為政策](https://www.ithome.com.tw/news/181002)**
-  重點：AWS於re:Invent 2026大會推出自動推理（Automated Reas…
-- **[Meta資安研究人員揭露iPhone麥克風權限漏洞，遭拒絕仍可錄音](https://www.ithome.com.tw/news/181007)**
-  重點：Meta所屬資安團隊Red Team X揭露已修補的iPhone及iPad漏洞CV…
-- **[歐盟ClimateSET氣候風險評估平臺上線，整合氣候資料與雲端運算協助企業預測風險](https://www.ithome.com.tw/news/181004)**
-  重點：為了讓金融機構及企業能將氣候變遷帶來的實體風險納入投資決策
-- **[全錄更換英國印表機的QR Code服務標籤，起因是舊網域失效，用戶掃描會導向成人網站](https://www.ithome.com.tw/news/181003)**
-  重點：根據資安新聞網站Bleeping Computer的報導
+- **[上市櫃公司資安管控指引大幅修訂，新增代理AI安全管控要求，微分段、零信任及EDR也納入](https://www.ithome.com.tw/news/181043)**
+  重點：因應企業AI應用衍生的資安風險
+- **[遠傳旗下數聯資安登興櫃，揭露自研AI資安技術及三大發展方向](https://www.ithome.com.tw/news/181034)**
+  重點：繼安碁資訊與中華資安先後掛牌進入股市
+- **[英特爾：AI加速器走向封裝級運算系統，未來將朝40倍以上光罩尺寸封裝技術發展](https://www.ithome.com.tw/news/181044)**
+  重點：隨著AI模型對運算效能、記憶體容量及頻寬的需求持續增加
+- **[歐洲資料中心調查：AI資料中心搶電，接入歐洲電網平均要等6.1年](https://www.ithome.com.tw/news/181033)**
+  重點：歐洲資料中心調查：AI資料中心搶電，接入歐洲電網平均要等6.1年
+- **[【資安週報】1130～1204，AI研究新進展引發密碼學安全疑慮，PQC轉型更顯迫切，多國政府近期也相繼揭露AI網攻事件](https://www.ithome.com.tw/news/181026)**
+  重點：回顧2026年12月第一週的資安動態
