@@ -17,6 +17,10 @@ on:
 permissions:
   contents: write   # needed to commit the digest file back to the repo
 
+concurrency:
+  group: daily-digest-${{ github.ref }}-${{ inputs.dry_run == 'true' && 'preview' || 'publish' }}
+  cancel-in-progress: false
+
 jobs:
   digest:
     name: Generate digest
@@ -24,10 +28,14 @@ jobs:
     timeout-minutes: 15
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      DIGEST_TIMEZONE: "Asia/Taipei"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          # Queued runs and retries must see the previous run's commit.
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -39,6 +47,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run digest pipeline
+        id: digest
         env:
           # Summarization (optional — leave empty to use fallback)
           OPENAI_API_KEY:    ${{ secrets.OPENAI_API_KEY }}
@@ -51,21 +60,26 @@ jobs:
           # GitHub Trending
           GITHUB_TRENDING_LANGUAGES: ${{ vars.DIGEST_GITHUB_TRENDING_LANGUAGES }}
           GITHUB_TRENDING_SINCE:     ${{ vars.DIGEST_GITHUB_TRENDING_SINCE || 'daily' }}
-          # Notifications
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # Send only after the dated file is persisted on the branch.
+          DISCORD_WEBHOOK_URL: ""
           # Tuning
           MAX_ITEMS_PER_SOURCE: ${{ vars.MAX_ITEMS_PER_SOURCE || '10' }}
-          DIGEST_TIMEZONE: "Asia/Taipei"
         run: |
-          if [[ "${{ github.event.inputs.dry_run }}" == "true" ]]; then
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
             python -m src.main --dry-run
-          else
-            python -m src.main
+            exit 0
           fi
+          today=$(TZ="$DIGEST_TIMEZONE" date +%F)
+          if [[ -f "output/digest_$today.md" ]]; then
+            echo "Digest already published for $today. Skipping."
+            exit 0
+          fi
+          python -m src.main
+          echo "generated=true" >> "$GITHUB_OUTPUT"
 
       # Upload the generated digest as a workflow artifact (90-day retention)
       - name: Upload digest artifact
-        if: ${{ github.event.inputs.dry_run != 'true' }}
+        if: steps.digest.outputs.generated == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: digest-${{ github.run_id }}
@@ -75,22 +89,44 @@ jobs:
       # Archive the latest digest into archives/YYYY/MM/digest_DD.md
       # and regenerate the homepage index for GitHub Pages.
       - name: Archive digest and update index
-        if: ${{ github.event.inputs.dry_run != 'true' }}
+        if: steps.digest.outputs.generated == 'true'
         run: |
           python scripts/archive_digest.py
           python scripts/update_index.py
 
       # Commit digest, archive, and updated index back to the repo.
       - name: Commit digest to repository
-        if: ${{ github.event.inputs.dry_run != 'true' }}
+        id: publish
+        if: steps.digest.outputs.generated == 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f output/digest_*.md archives/ index.md
-          if git diff --cached --quiet; then
-            echo "Nothing to commit."
-          else
-            DATE=$(TZ=Asia/Taipei date +'%Y-%m-%d')
-            git commit -m "chore: add digest $DATE"
-            git push
+          # Use the actual new file even if collection crossed midnight.
+          file=$(git diff --cached --name-only --diff-filter=A -- 'output/digest_*.md')
+          if [[ ! -f "$file" ]]; then
+            echo "No single new digest to publish."
+            exit 1
           fi
+          date_part=${file#output/digest_}
+          git commit -m "chore: add digest ${date_part%.md}"
+          git push
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Discord
+        if: steps.publish.outputs.file != ''
+        env:
+          DIGEST_FILE: ${{ steps.publish.outputs.file }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python - <<'PY'
+          import logging
+          import os
+          from pathlib import Path
+          from src.notifiers.discord import send_digest
+
+          logging.basicConfig(level=logging.INFO)
+          if os.environ.get("DISCORD_WEBHOOK_URL"):
+              if not send_digest(Path(os.environ["DIGEST_FILE"]).read_text(encoding="utf-8")):
+                  raise SystemExit("Discord delivery failed. Check the channel before resending.")
+          PY

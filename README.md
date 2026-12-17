@@ -112,15 +112,15 @@ When `AI_NEWS_RSS_FEEDS` is empty the following feeds are used:
 
 ## GitHub Actions setup
 
-### Cron schedule — 08:00 Asia/Taipei
+### Cron schedule — 06:57 Asia/Taipei
 
 Asia/Taipei is UTC+8 year-round (no DST).
-`08:00 CST − 8 h = 00:00 UTC`
+`06:57 CST − 8 h = 22:57 UTC` on the previous day.
 
 ```yaml
 on:
   schedule:
-    - cron: "0 0 * * *"   # 00:00 UTC = 08:00 Asia/Taipei
+    - cron: "57 22 * * *"   # 22:57 UTC = 06:57 Asia/Taipei
 ```
 
 ### Secrets and variables to configure
@@ -150,7 +150,13 @@ Set `dry_run = true` to see the output in the job logs without saving.
 - **Artifact** — uploaded as `digest-<run-id>` with 90-day retention.
 - **Committed file** — the workflow commits `output/digest_YYYY-MM-DD.md` back to the repo.
 
-To disable the commit-back step, remove or comment the "Commit digest to repository" step in `.github/workflows/daily_digest.yml`.
+Scheduled and manual runs share a daily limit per branch. If the branch already
+contains today's digest in Taipei time, the workflow skips publication. Dry runs
+still work. A delayed run can publish after midnight and take the next day's slot.
+
+The workflow pushes the dated file before sending to Discord. If delivery fails,
+check the channel for partial messages. Rerunning the workflow will skip that
+date to avoid duplicate posts.
 
 ---
 
