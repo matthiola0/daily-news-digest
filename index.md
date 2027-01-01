@@ -9,6 +9,10 @@ title: Daily News Digest
 
 Source repo: [matthiola0/daily-news-digest](https://github.com/matthiola0/daily-news-digest)
 
+## 2027 年 一月
+
+- [2027-01-01](/archives/2027/01/digest_01.md) — 每日新聞摘要 — 2027-01-01
+
 ## 2026 年 十二月
 
 - [2026-12-31](/archives/2026/12/digest_31.md) — 每日新聞摘要 — 2026-12-31
